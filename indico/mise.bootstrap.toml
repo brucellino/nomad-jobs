@@ -1,0 +1,97 @@
+[bootstrap.packages]
+"apt:build-essential" = "latest"
+"apt:gcc" = "latest"
+"apt:git" = "latest"
+"apt:libbz2-dev" = "latest"
+"apt:libffi-dev" = "latest"
+"apt:libjpeg-turbo8-dev" = "latest"
+"apt:liblzma-dev" = "latest"
+"apt:libncurses-dev" = "latest"
+"apt:libncursesw6" = "latest"
+"apt:libpango1.0-dev" = "latest"
+"apt:libpcre2-dev" = "latest"
+"apt:libpq-dev" = "16.15-0ubuntu0.24.04.1"
+"apt:libreadline-dev" = "latest"
+"apt:libsasl2-dev" = "latest"
+"apt:libsqlite3-dev" = "latest"
+"apt:libssl-dev" = "latest"
+"apt:libxml2-dev" = "latest"
+"apt:libxslt1-dev" = "latest"
+"apt:libyaml-dev" = "latest"
+"apt:sudo" = "latest"
+"apt:uuid-dev" = "latest"
+"apt:xz-utils" = "latest"
+"apt:zlib1g" = "latest"
+"apt:zlib1g-dev" = "latest"
+"libldap2-dev" = "latest"
+
+
+# User and groups are taken from indico-containers repo
+# https://github.com/indico/indico-containers/blob/master/indico-prod/worker/Dockerfile
+[bootstrap.groups.indico]
+system = false
+gid = 1002
+
+[bootstrap.groups.www-data]
+system = false
+gid = 1003
+
+[bootstrap.users.indico]
+system = false
+uid = 1002
+group = "indico"
+groups = ["indico", "www-data"]
+home = "/opt/indico"
+
+[bootstrap.directories."/opt/indico"]
+owner = "indico"
+group = "indico"
+mode = "0755"
+
+
+[bootstrap.directories."/opt/indico/etc"]
+owner = "indico"
+group = "indico"
+mode = "0750"
+
+[bootstrap.directories."/opt/indico/tmp"]
+owner = "indico"
+group = "indico"
+mode = "0777"
+
+[bootstrap.directories."/opt/indico/log"]
+owner = "indico"
+group = "indico"
+mode = "0750"
+
+[bootstrap.directories."/opt/indico/cache"]
+owner = "indico"
+group = "indico"
+mode = "0750"
+
+[bootstrap.directories."/opt/indico/archive"]
+owner = "indico"
+group = "indico"
+mode = "0750"
+
+[bootstrap.directories."/opt/indico/static-shared"]
+owner = "indico"
+group = "indico"
+mode = "0750"
+
+[bootstrap.directories."/opt/indico/.venv"]
+owner = "indico"
+group = "indico"
+mode = "0755"
+
+[bootstrap.files."/opt/indico/mise.toml"]
+owner = "indico"
+group = "indico"
+mode = "0755"
+source = "/root/mise.indico.toml"
+
+[bootstrap.files."/opt/indico/requirements.txt"]
+owner = "indico"
+group = "indico"
+mode = "0755"
+source = "/root/requirements.txt"
