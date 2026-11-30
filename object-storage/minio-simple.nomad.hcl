@@ -1,8 +1,8 @@
-variable "minio_storage_size"{
-    description = "Size of the minio storage"
-    type = number
-    // default = 10737418204
-    default = "10"
+variable "minio_storage_size" {
+  description = "Size of the minio storage"
+  type        = number
+  // default = 10737418204
+  default = "10"
 }
 
 job "minio" {
@@ -10,8 +10,8 @@ job "minio" {
     policies = ["read-only"]
   }
   meta {
-    auto-backup = true
-    backup-schedule = "@daily"
+    auto-backup      = true
+    backup-schedule  = "@daily"
     backup-target-db = "postgres"
   }
   datacenters = ["dc1"]
@@ -23,8 +23,8 @@ job "minio" {
 
   constraint {
     attribute = "${attr.unique.hostname}"
-    value = "sense"
-    operator = "=="
+    value     = "sense"
+    operator  = "=="
   }
 
   group "server-1" {
@@ -39,9 +39,9 @@ job "minio" {
     task "server" {
       driver = "raw_exec"
       artifact {
-        source = "https://dl.min.io/server/minio/release/linux-arm64/minio"
+        source      = "https://dl.min.io/server/minio/release/linux-arm64/minio"
         destination = "${NOMAD_ALLOC_DIR}/minio"
-        mode = "file"
+        mode        = "file"
         options {
           checksum = "sha256:8789568665b4deda376e52f19bc85ca847a8644564446780b948961a7d5655cf"
         }
@@ -49,7 +49,7 @@ job "minio" {
 
       config {
         command = "${NOMAD_ALLOC_DIR}/minio"
-        args    = [
+        args = [
           "server",
           "--address=${NOMAD_ADDR_api}",
           "${MINIO_VOLUMES}",
@@ -58,19 +58,19 @@ job "minio" {
       }
 
       template {
-        data = <<EOH
+        data        = <<EOH
 MINIO_ROOT_USER="{{ with secret "hashiatho.me-v2/minio" }} {{ ".Data.data.root_username" }}{{ end }}"
 MINIO_ROOT_PASSWORD="{{ with secret "hashiatho.me-v2/minio" }} {{ ".Data.data.root_password" }}{{ end }}"
         EOH
         destination = "secrets/config.env"
-        env = true
+        env         = true
       }
 
       env {
-        MINIO_SERVER_URL="http://${NOMAD_ADDR_api}"
-        MINIO_VOLUMES="http://${NOMAD_IP_api}/minio{1...4}"
-        MINIO_DIRECTORIES="/minio{1...4}"
-        MINIO_OPTS="--address ${NOMAD_ADDR_api} --console-address ${NOMAD_ADDR_console}"
+        MINIO_SERVER_URL  = "http://${NOMAD_ADDR_api}"
+        MINIO_VOLUMES     = "http://${NOMAD_IP_api}/minio{1...4}"
+        MINIO_DIRECTORIES = "/minio{1...4}"
+        MINIO_OPTS        = "--address ${NOMAD_ADDR_api} --console-address ${NOMAD_ADDR_console}"
         // MINIO_NOTIFY_REDIS_ENABLE_PRIMARY = "on"
         // MINIO_NOTIFY_REDIS_REDIS_ADDRESS_PRIMARY = "http://redis-cache.service.consul:6379"
         // MINIO_NOTIFY_REDIS_KEY_PRIMARY="bucketevents"
@@ -82,14 +82,14 @@ MINIO_ROOT_PASSWORD="{{ with secret "hashiatho.me-v2/minio" }} {{ ".Data.data.ro
       }
 
       resources {
-        cpu = 1200
+        cpu    = 1200
         memory = 512
       }
 
       constraint {
         attribute = "${attr.unique.storage.bytesfree}"
-        operator = ">="
-        value = "${var.minio_storage_size}"
+        operator  = ">="
+        value     = "${var.minio_storage_size}"
       }
 
       service {

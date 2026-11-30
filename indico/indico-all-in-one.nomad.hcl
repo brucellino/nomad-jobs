@@ -2,6 +2,10 @@
 // Each tier gets a group
 job "indico" {
   vault {}
+  constraint {
+    attribute = "${attr.cpu.arch}"
+    value     = "amd64"
+  }
   secret "github" {
     provider = "vault"
     path     = "hashiatho.me-v2/github"
@@ -146,9 +150,10 @@ job "indico" {
       # Reuse the same indico image as before, since it has celery
       # configured on it
       config {
-        image   = "ghcr.io/hashi-at-home/indico:latest"
-        command = "/local/run-celery.sh"
-        ports   = ["celery"]
+        image      = "ghcr.io/hashi-at-home/indico@sha256:8dfc016cd2f4631ded5b6ae4fc9070b0390cb5206f1bdae6e6be465b497cd425"
+        entrypoint = ["/bin/bash"]
+        args       = ["-c", "/local/run.sh"]
+        ports      = ["celery"]
         auth {
           username = "brucellino"
           password = "${secret.github.ghcr_token}"
@@ -156,10 +161,22 @@ job "indico" {
       }
       template {
         data        = <<EOT
-INDICO_CONFIG=local/indico.conf /opt/indico/.venv/bin/indico celery worker -B
-      EOT
-        destination = "local/run-celery.sh"
-        perms       = "0777"
+#!/bin/bash
+whoami
+pwd
+ls -lhta .venv
+source .venv/bin/activate
+which python
+env |grep INDICO_CONFIG
+echo "running indico now"
+indico celery worker -B
+        EOT
+        destination = "local/run.sh"
+        perms       = 0777
+
+      }
+      env {
+        INDICO_CONFIG = "local/indico.conf"
       }
       template {
         data        = <<EOT
