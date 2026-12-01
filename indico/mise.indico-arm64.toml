@@ -1,0 +1,73 @@
+[bootstrap.packages]
+"apt:build-essential" = "latest"
+"apt:gcc" = "latest"
+"apt:git" = "latest"
+"apt:libbz2-dev" = "latest"
+"apt:libffi-dev" = "latest"
+"apt:libjpeg-turbo8-dev" = "latest"
+"apt:liblzma-dev" = "latest"
+"apt:libncurses5-dev" = "latest"
+"apt:libncursesw5-dev" = "latest"
+"apt:libpcre2-dev" = "latest"
+"apt:libpq-dev" = "16.15-0ubuntu0.24.04.1"
+"apt:libreadline-dev" = "latest"
+"apt:libsqlite3-dev" = "latest"
+"apt:libssl-dev" = "latest"
+"apt:libxml2-dev" = "latest"
+"apt:libxslt1-dev" = "latest"
+"apt:libyaml-dev" = "latest"
+"apt:uuid-dev" = "latest"
+"apt:xz-utils" = "latest"
+"apt:zlib1g-dev" = "latest"
+"apt:zlib1g" = "latest"
+# "apt:libpango1.0-dev" = "latest"
+
+
+# User and groups are taken from indico-containers repo
+# https://github.com/indico/indico-containers/blob/master/indico-prod/worker/Dockerfile
+[bootstrap.groups.indico]
+system = false
+gid = 1002
+
+[bootstrap.groups.www-data]
+system = false
+gid = 1003
+
+[bootstrap.users.indico]
+system = false
+uid = 1002
+group = "indico"
+groups = ["indico", "www-data"]
+home = "/opt/indico"
+
+
+[bootstrap.directories."/opt/indico"]
+owner = "indico"
+group = "indico"
+mode = "0755"
+
+[tools]
+python = { version = "3.15.2" }
+uv = "0.13.10"
+
+[env]
+_.python.venv = { path = "/opt/indico/.venv", create = true }
+# Automatic virtualenv activation
+uv_create_args = "--seed"
+
+[settings]
+python.uv_venv_auto = "create|source"
+
+[tasks.uwsgi]
+description = "Install uwsgi server"
+alias = "uwsgi"
+run = "uv pip install uwsgi"
+
+[tasks.install]
+depends = ['uwsgi']
+description = "Install dependencies"
+alias = "i"
+run = """
+uv pip install -r requirements.txt
+chown -Rf indico:indico /opt/indico
+"""

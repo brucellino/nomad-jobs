@@ -14,3 +14,25 @@ uv = "0.13.10"
 description = "Install dependencies"
 alias = "i"
 run = "uv pip install -r requirements.txt"
+
+[tasks.celery]
+description = "Run a celery worker"
+alias = "celery"
+run = "mise exec -- indico celery "
+usage = '''
+arg "workers" help="Number of workers to invoke"
+'''
+
+[tasks.uwsgi]
+description = "Run a celery worker with default configuration at uwsgi.ini"
+alias = "uwsgi"
+run = "mise exec -- uwsgi"
+usage = '''
+flag "--help" help="Use --help to see options for running indico"
+flag "--ini" help="Load configuration from an INI file (Default)"
+'''
+
+[tasks.indico]
+description = "Run indico backend commands"
+alias = "indico"
+run = "mise exec -- indico "

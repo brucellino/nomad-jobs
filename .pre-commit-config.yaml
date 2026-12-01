@@ -10,7 +10,7 @@ repos:
       - id: check-merge-conflict
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: "0.39.0"
+    rev: "0.40.0"
     hooks:
       - id: check-github-workflows
 
@@ -38,6 +38,14 @@ repos:
           - fmt
         files: nomad
         exclude: ".*tpl"
+      - id: mise-config
+        name: Mise Dr
+        language: system
+        entry: mise
+        pass_filenames: false
+        args:
+          - doctor
+        stages: [pre-commit]
 
 ci:
   autoupdate_branch: main
