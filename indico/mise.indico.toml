@@ -7,7 +7,7 @@ _.python.venv = { path = ".venv", create = true, uv_create_args = ["--seed"] }
 
 
 [tools]
-python = "3.12"
+python = "3.15.2"
 uv = "0.13.10"
 
 [tasks.install]
