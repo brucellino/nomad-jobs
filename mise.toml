@@ -4,7 +4,7 @@
 # Dev and deploy tools
 terraform = "1.17.2"
 nomad = "2.1.1"
-consul = "2.1.0"
+consul = "2.1.1"
 vault = "2.2.2"
 rclone = "1.76.0"
 
