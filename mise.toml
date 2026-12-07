@@ -11,6 +11,6 @@ rclone = "1.76.0"
 # Documentation
 d2 = "0.10.1"
 # Pre-commit hooks
-prek = "0.6.0"
+prek = "0.6.1"
 
 [tasks]
