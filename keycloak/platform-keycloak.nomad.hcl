@@ -1,6 +1,6 @@
 variable "platform_postgres_service" {
   type    = string
-  default = "platform-data-plane-default"
+  default = "default-17"
 }
 
 job "keycloak" {
@@ -113,7 +113,7 @@ EOT
 
       template {
         data        = <<EOH
-{{ range service "primary.platform-data-plane-default" }}
+{{ range service "primary.${var.platform_postgres_service}" }}
 DB_ADDR="{{ .Address }}"
 DB_PORT="{{ .Port }}"
 {{ end }}
@@ -174,6 +174,7 @@ acl = private
 
     task "keycloak" {
       consul {}
+      shutdown_delay = "90s"
       service {
         name = "platform-keycloak"
         port = "mgmt"

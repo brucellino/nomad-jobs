@@ -38,6 +38,15 @@ repos:
           - fmt
         files: nomad
         exclude: ".*tpl"
+      - id: validate-jobspec
+        name: validate nomad jobspecs
+        language: system
+        entry: nomad
+        args:
+          - validate
+        pass_filenames: true
+        types:
+          - hcl
       - id: mise-config
         name: Mise Dr
         language: system
