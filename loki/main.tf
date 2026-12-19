@@ -10,7 +10,7 @@ terraform {
     }
     digitalocean = {
       source  = "digitalocean/digitalocean"
-      version = "2.109.0"
+      version = "2.113.0"
     }
     nomad = {
       source  = "hashicorp/nomad"
