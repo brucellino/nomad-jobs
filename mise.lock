@@ -242,34 +242,34 @@ checksum = "sha256:2244b7a379ea8c4b224a2eab411b7288f41ef36316fca27ae4b51b1cf2a53
 url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_windows_amd64.zip"
 
 [[tools.vault]]
-version = "2.2.2"
+version = "2.2.3"
 backend = "aqua:hashicorp/vault"
-specifiers = ["2.2.2"]
+specifiers = ["2.2.3"]
 
 [tools.vault."platforms.linux-arm64"]
-checksum = "sha256:78634c8672601ad1ca9b27f24e76c54224d12521c59ece957ab8d23976ddca12"
-url = "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_linux_arm64.zip"
+checksum = "sha256:1bb6a68dfd5fb237048c5214efd47456b91ab77783cadcf6e7f71495b5ed5eef"
+url = "https://releases.hashicorp.com/vault/2.2.3/vault_2.2.3_linux_arm64.zip"
 
 [tools.vault."platforms.linux-arm64-musl"]
-checksum = "sha256:78634c8672601ad1ca9b27f24e76c54224d12521c59ece957ab8d23976ddca12"
-url = "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_linux_arm64.zip"
+checksum = "sha256:1bb6a68dfd5fb237048c5214efd47456b91ab77783cadcf6e7f71495b5ed5eef"
+url = "https://releases.hashicorp.com/vault/2.2.3/vault_2.2.3_linux_arm64.zip"
 
 [tools.vault."platforms.linux-x64"]
-checksum = "sha256:5700edf139113609962fe371af7d2a53de8ecb720d545dc39b43de204515d3c4"
-url = "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_linux_amd64.zip"
+checksum = "sha256:20510e55f84c231b78d216539fa0fc8e0116ce1e67ddd6b0f6d57eb730fc3216"
+url = "https://releases.hashicorp.com/vault/2.2.3/vault_2.2.3_linux_amd64.zip"
 
 [tools.vault."platforms.linux-x64-musl"]
-checksum = "sha256:5700edf139113609962fe371af7d2a53de8ecb720d545dc39b43de204515d3c4"
-url = "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_linux_amd64.zip"
+checksum = "sha256:20510e55f84c231b78d216539fa0fc8e0116ce1e67ddd6b0f6d57eb730fc3216"
+url = "https://releases.hashicorp.com/vault/2.2.3/vault_2.2.3_linux_amd64.zip"
 
 [tools.vault."platforms.macos-arm64"]
-checksum = "sha256:75843ff0559dfa4d69bfde073f98caaa22674c27fd80446d092ad2069d7f25f8"
-url = "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_darwin_arm64.zip"
+checksum = "sha256:445baece1ce189f415bddfd266b69698163ed8aa7168a530d6d20bf4ebf8fffe"
+url = "https://releases.hashicorp.com/vault/2.2.3/vault_2.2.3_darwin_arm64.zip"
 
 [tools.vault."platforms.macos-x64"]
-checksum = "sha256:57ce53e10b266d2c1c2c3646813e434777e9bddb4e5377e7e1250e85ca98a2f9"
-url = "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_darwin_amd64.zip"
+checksum = "sha256:6325de220c11acb339bf45d314e03b40cd4aaf3dd9a7cbe1892e6fc439ec85da"
+url = "https://releases.hashicorp.com/vault/2.2.3/vault_2.2.3_darwin_amd64.zip"
 
 [tools.vault."platforms.windows-x64"]
-checksum = "sha256:23dc7f8928d755c5b885a82bcc69323616bb856a28973c0dad7aaa24ce0a7d6d"
-url = "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_windows_amd64.zip"
+checksum = "sha256:07d9e2ef7e77460f1ccdd09acb7fe6bf6e9d6cac7af9a0a668113643451e60fd"
+url = "https://releases.hashicorp.com/vault/2.2.3/vault_2.2.3_windows_amd64.zip"
