@@ -5,7 +5,7 @@
 terraform = "1.17.2"
 nomad = "2.1.1"
 consul = "2.1.1"
-vault = "2.2.2"
+vault = "2.2.3"
 rclone = "1.76.1"
 
 # Documentation
