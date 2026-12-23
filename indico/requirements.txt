@@ -1,4 +1,4 @@
-indico==3.3.14
+indico==3.3.15
 indico-plugins==3.3.8
 uwsgi==2.0.31
 indico-plugins
