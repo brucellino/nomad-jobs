@@ -36,50 +36,50 @@ checksum = "sha256:17d419b78357d34d04e2008bf0e12e490c681d657c546abdaadc12ed89e1d
 url = "https://releases.hashicorp.com/consul/2.1.1/consul_2.1.1_windows_amd64.zip"
 
 [[tools.d2]]
-version = "0.11.0"
+version = "v0.12.1"
 backend = "aqua:d2lang/d2"
-specifiers = ["0.11.0"]
+specifiers = ["v0.12.1"]
 
 [tools.d2."platforms.linux-arm64"]
-checksum = "sha256:8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e"
-url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213289"
+checksum = "sha256:015aaff15a5ca8ef44d16434584a4bff654d0919b9785770fbcd124fa27fcf83"
+url = "https://github.com/d2lang/d2/releases/download/v0.12.1/d2-v0.12.1-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/945827580"
 provenance = "github-attestations"
 
 [tools.d2."platforms.linux-arm64-musl"]
-checksum = "sha256:8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e"
-url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213289"
+checksum = "sha256:015aaff15a5ca8ef44d16434584a4bff654d0919b9785770fbcd124fa27fcf83"
+url = "https://github.com/d2lang/d2/releases/download/v0.12.1/d2-v0.12.1-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/945827580"
 provenance = "github-attestations"
 
 [tools.d2."platforms.linux-x64"]
-checksum = "sha256:ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460"
-url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213097"
+checksum = "sha256:a8f0d81ba6f9899ea077abdb50e8dde210de012c0f9234ae1d1aee15e6165bfe"
+url = "https://github.com/d2lang/d2/releases/download/v0.12.1/d2-v0.12.1-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/945827448"
 provenance = "github-attestations"
 
 [tools.d2."platforms.linux-x64-musl"]
-checksum = "sha256:ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460"
-url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213097"
+checksum = "sha256:a8f0d81ba6f9899ea077abdb50e8dde210de012c0f9234ae1d1aee15e6165bfe"
+url = "https://github.com/d2lang/d2/releases/download/v0.12.1/d2-v0.12.1-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/945827448"
 provenance = "github-attestations"
 
 [tools.d2."platforms.macos-arm64"]
-checksum = "sha256:d36b9d028b62578224aae55c102a1919ef9dc77fb404723e488456aebafa676b"
-url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213644"
+checksum = "sha256:270f6e202b70d0e458bfedabc5dacf4a223d9863937684e6f01bf22816996a73"
+url = "https://github.com/d2lang/d2/releases/download/v0.12.1/d2-v0.12.1-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/945828073"
 provenance = "github-attestations"
 
 [tools.d2."platforms.macos-x64"]
-checksum = "sha256:bc9c3629aa76873f99049e6e2b82302856b2f99f44db8ddeaec3bb4a11d9994b"
-url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-macos-amd64.tar.gz"
-url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213493"
+checksum = "sha256:492cc3f312301f338583626b6e08196caf722220181ba2388d13c3416194bda4"
+url = "https://github.com/d2lang/d2/releases/download/v0.12.1/d2-v0.12.1-macos-amd64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/945827842"
 provenance = "github-attestations"
 
 [tools.d2."platforms.windows-x64"]
-checksum = "sha256:a6a0c400a561bd10d4cecea772a3f61b301314ff5b22714de36a1073e50a2440"
-url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-windows-amd64.tar.gz"
-url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213795"
+checksum = "sha256:efbb7655669bc5b21193fdf3053a3e5196595362d9a81d5e3d90e6b97c726ad9"
+url = "https://github.com/d2lang/d2/releases/download/v0.12.1/d2-v0.12.1-windows-amd64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/945828291"
 provenance = "github-attestations"
 
 [[tools.nomad]]
